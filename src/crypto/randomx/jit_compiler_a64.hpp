@@ -93,6 +93,11 @@ namespace randomx {
 		bool alwaysFlushWholeAllocation = false;
 
 		void allocate(size_t size);
+#ifdef XMRIG_OS_MACOS
+		uint32_t pairDatasetInitOffset = 0;
+		template<size_t N>
+		void generateDatasetItemPair(SuperscalarProgram(&programs)[N], uint32_t& codePos);
+#endif
 		void flushInstructionCache() const;
 
 		static void emit32(uint32_t val, uint8_t* code, uint32_t& codePos)
